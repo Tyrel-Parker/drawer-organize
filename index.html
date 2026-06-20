@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drawer Organizer Designer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Drawer Organizer Designer<span class="unit-mark">// parametric divider plotter</span></h1>
+  <div style="display:flex; align-items:baseline; gap:14px;">
+    <div class="tagline" id="headerSummary">425 × 325 × 70 mm</div>
+    <div class="tagline" id="autosaveIndicator" style="color:var(--sage); opacity:0; transition:opacity 0.4s; font-weight:600;">Saved ✓</div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- LEFT PANEL: Settings -->
+  <div class="panel" id="leftPanel">
+    <div class="panel-section">
+      <h2>Drawer Interior</h2>
+      <div class="field-row">
+        <div>
+          <label>Width (X)</label>
+          <input type="number" id="drawerW" value="425" min="10" step="1">
+        </div>
+        <div>
+          <label>Length (Y)</label>
+          <input type="number" id="drawerL" value="325" min="10" step="1">
+        </div>
+        <div>
+          <label>Height (Z)</label>
+          <input type="number" id="drawerH" value="70" min="5" step="1">
+        </div>
+      </div>
+      <label>Units</label>
+      <div class="toggle-group" id="unitsToggle">
+        <button data-val="mm" class="active">mm</button>
+        <button data-val="in">in</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h2>Print Settings</h2>
+      <label>Printer bed (X × Y × Z)</label>
+      <div class="field-row">
+        <input type="number" id="bedX" value="320" min="10" step="1">
+        <input type="number" id="bedY" value="320" min="10" step="1">
+        <input type="number" id="bedZ" value="320" min="10" step="1">
+      </div>
+      <div class="field-row two">
+        <div>
+          <label>Wall thickness</label>
+          <input type="number" id="wallT" value="2" min="0.4" step="0.1">
+        </div>
+        <div>
+          <label>Floor thickness</label>
+          <input type="number" id="floorT" value="1.6" min="0.4" step="0.1">
+        </div>
+      </div>
+      <div class="field-row two">
+        <div>
+          <label>Slit tolerance</label>
+          <input type="number" id="tol" value="0.2" min="0" step="0.05">
+        </div>
+        <div>
+          <label>Divider height</label>
+          <input type="number" id="dividerH" value="70" min="5" step="1">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn small full" id="saveDefaultsBtn">Save as my defaults</button>
+      </div>
+      <div class="help-text" id="defaultsStatus"></div>
+    </div>
+
+    <div class="panel-section">
+      <h2>Session</h2>
+      <div class="help-text" style="margin-bottom:8px;">Your layout, drawer size, and settings save automatically as you work and reload next time you open this tool.</div>
+      <button class="btn small full danger" id="forgetSessionBtn">Forget saved session</button>
+    </div>
+
+    <div class="panel-section">
+      <h2>Default Compartment Mode</h2>
+      <div class="help-text" style="margin-bottom:8px;">Applied to compartments when they're first split. Existing compartments keep their own mode — change one directly by clicking it, or use "Apply to all" below to overwrite everything.</div>
+      <div class="legend" id="modeLegendButtons"></div>
+    </div>
+  </div>
+
+  <!-- CENTER: Canvas editor -->
+  <div class="panel canvas-wrap" id="centerPanel" style="border-right:1px solid var(--line); position:relative;">
+    <div class="canvas-toolbar">
+      <span>Click a compartment to split it &nbsp;·&nbsp; Click a divider line to edit position &nbsp;·&nbsp; Click a label to change its mode</span>
+    </div>
+    <div id="svgHost" style="position:relative;"></div>
+    <div class="btn-row">
+      <button class="btn small" id="resetBtn">Reset to single compartment</button>
+      <button class="btn small" id="evenSplitHelperBtn">Quick: 3×3 even grid</button>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: Legend + Export -->
+  <div class="panel" id="rightPanel">
+    <div class="panel-section">
+      <h2>Legend</h2>
+      <div class="legend" id="legendDisplay"></div>
+    </div>
+
+    <div class="panel-section">
+      <h2>Summary</h2>
+      <div id="summaryBox" style="font-family:var(--mono); font-size:11.5px; line-height:1.7; color:var(--ink-soft);"></div>
+    </div>
+
+    <div class="panel-section sticky-export">
+      <h2>Export</h2>
+      <div id="warningsBox"></div>
+      <button class="btn primary full" id="generateBtn">Generate STL files</button>
+      <div class="file-list" id="fileList"></div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn small full" id="downloadAllBtn" style="display:none;">Download all as .zip</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
